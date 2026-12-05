@@ -72,24 +72,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---- STATS ---- */}
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          { label: "REPOS", value: user.public_repos, unit: "個" },
-          { label: "FOLLOWERS", value: user.followers, unit: "人" },
-          { label: "FOLLOWING", value: user.following, unit: "人" },
-          { label: "DAYS ACTIVE", value: stats.ageDays, unit: "日" },
-        ].map((s) => (
-          <div key={s.label} className="hud-panel hud-corner p-4 text-center">
-            <p className="text-[10px] tracking-[0.3em] text-muted">{s.label}</p>
-            <p className="mt-2 font-[family-name:var(--font-orbitron)] text-3xl text-neon">
-              {s.value}
-              <span className="ml-1 text-xs text-muted">{s.unit}</span>
-            </p>
-          </div>
-        ))}
-      </section>
-
       {/* ---- BRIEFING (ABOUT) ---- */}
       <Briefing />
 
