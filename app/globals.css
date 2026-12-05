@@ -156,33 +156,6 @@ body {
   50% { transform: translateY(-10px); }
 }
 
-/* ---- XPバー ---- */
-.xp-fill {
-  animation: xp-grow 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  background: linear-gradient(90deg, var(--azure), var(--neon));
-  box-shadow: 0 0 12px var(--neon-dim);
-}
-@keyframes xp-grow {
-  from { width: 0%; }
-}
-
-/* ---- バーチャートのバー ---- */
-.bar-grow {
-  transform-origin: bottom;
-  animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes bar-grow {
-  from { transform: scaleY(0); }
-}
-
-/* ---- ドーナツチャート ---- */
-.donut-seg {
-  animation: donut-in 1.4s ease both;
-}
-@keyframes donut-in {
-  from { stroke-dasharray: 0 999; }
-}
-
 /* ---- ミッションカードのホバー ---- */
 .mission-card {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -191,15 +164,6 @@ body {
   transform: translateY(-4px);
   border-color: var(--neon);
   box-shadow: 0 8px 40px rgba(179, 255, 0, 0.15);
-}
-
-/* ---- レーダー(装飾) ---- */
-.radar-sweep {
-  transform-origin: center;
-  animation: radar 4s linear infinite;
-}
-@keyframes radar {
-  to { transform: rotate(360deg); }
 }
 
 /* ---- パーティーモード(コナミコマンド) ---- */

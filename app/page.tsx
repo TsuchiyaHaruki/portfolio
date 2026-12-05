@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import Typewriter from "@/components/Typewriter";
 import RepoCard from "@/components/RepoCard";
 import Briefing from "@/components/Briefing";
@@ -62,12 +61,20 @@ export default async function Home() {
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-            <Link
-              href="/dashboard"
+            <a
+              href="#missions"
               className="border border-neon bg-[rgba(179,255,0,0.1)] px-5 py-2.5 text-xs tracking-[0.25em] text-neon transition-all hover:bg-neon hover:text-bg hover:shadow-[0_0_25px_rgba(179,255,0,0.5)]"
             >
-              ▸ OPEN DASHBOARD
-            </Link>
+              ▸ VIEW PROJECTS
+            </a>
+            <a
+              href={user.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-[rgba(0,168,255,0.4)] px-5 py-2.5 text-xs tracking-[0.25em] text-blue transition-colors hover:bg-[rgba(0,168,255,0.12)]"
+            >
+              GITHUB ↗
+            </a>
           </div>
         </div>
       </section>

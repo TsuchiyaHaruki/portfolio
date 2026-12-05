@@ -56,19 +56,6 @@ export type GhRepo = {
   default_branch: string;
 };
 
-export type GhEvent = {
-  id: string;
-  type: string;
-  created_at: string;
-  repo: { name: string };
-  payload: {
-    commits?: { message: string }[];
-    ref_type?: string;
-    ref?: string | null;
-    action?: string;
-  };
-};
-
 const FALLBACK_USER: GhUser = {
   login: USERNAME,
   avatar_url: `https://avatars.githubusercontent.com/u/190569687?v=4`,
@@ -176,31 +163,6 @@ export async function getProjects(): Promise<ProjectRepo[]> {
     .sort((a, b) => Number(b.team) - Number(a.team));
 }
 
-export async function getEvents(): Promise<GhEvent[]> {
-  return (
-    (await gh<GhEvent[]>(`/users/${USERNAME}/events/public?per_page=100`)) ?? []
-  );
-}
-
-/** リポジトリ横断で言語ごとのバイト数を集計する */
-export async function getLanguageTotals(
-  repos: GhRepo[]
-): Promise<Record<string, number>> {
-  const totals: Record<string, number> = {};
-  await Promise.all(
-    repos.map(async (repo) => {
-      const langs = await gh<Record<string, number>>(
-        `/repos/${USERNAME}/${repo.name}/languages`
-      );
-      if (!langs) return;
-      for (const [lang, bytes] of Object.entries(langs)) {
-        totals[lang] = (totals[lang] ?? 0) + bytes;
-      }
-    })
-  );
-  return totals;
-}
-
 export const LANGUAGE_COLORS: Record<string, string> = {
   Blade: "#f7523f",
   PHP: "#4F5D95",
@@ -264,16 +226,6 @@ export function formatDateJa(iso: string): string {
     year: "numeric",
     month: "short",
     day: "numeric",
-    timeZone: "Asia/Tokyo",
-  }).format(new Date(iso));
-}
-
-export function formatDateTimeJa(iso: string): string {
-  return new Intl.DateTimeFormat("ja-JP", {
-    month: "numeric",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
     timeZone: "Asia/Tokyo",
   }).format(new Date(iso));
 }
