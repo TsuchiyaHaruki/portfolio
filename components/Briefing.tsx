@@ -18,7 +18,7 @@ const LOADOUT = [
       "HTML / CSS",
     ],
   },
-  { slot: "DATA / INFRA", items: ["PostgreSQL", "Docker"] },
+  { slot: "DATA / INFRA", items: ["PostgreSQL", "MySQL", "Docker"] },
   { slot: "CMS / TOOLS", items: ["WordPress", "Git", "GitHub"] },
 ];
 

@@ -139,7 +139,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "食事頻度の登録 API の実装",
       "カレンダー・家事 API の不具合修正と Feature テストの作成",
     ],
-    stack: ["Laravel", "PHP", "Next.js", "TypeScript", "Docker"],
+    stack: ["Laravel", "PHP", "MySQL", "Next.js", "TypeScript", "Docker"],
   },
 ];
 
